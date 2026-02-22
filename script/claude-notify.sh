@@ -59,20 +59,69 @@ parse_hook_json() {
     return 1
   fi
 
-  # Extract all relevant fields safely
-  # Store in associative array (bash 4.0+)
-  declare -gA PARSED
-
-  PARSED[hook_event_name]=$(echo "$input_json" | jq -r '.hook_event_name // "unknown"')
-  PARSED[session_id]=$(echo "$input_json" | jq -r '.session_id // "unknown"')
-  PARSED[cwd]=$(echo "$input_json" | jq -r '.cwd // ""')
-  PARSED[tool_name]=$(echo "$input_json" | jq -r '.tool_name // null')
-  PARSED[tool_use_id]=$(echo "$input_json" | jq -r '.tool_use_id // null')
-  PARSED[agent_id]=$(echo "$input_json" | jq -r '.agent_id // null')
-  PARSED[agent_type]=$(echo "$input_json" | jq -r '.agent_type // null')
-  PARSED[raw_json]="$input_json"
+  # Extract all relevant fields safely using jq to parse and store in variables
+  PARSED_HOOK_EVENT_NAME=$(echo "$input_json" | jq -r '.hook_event_name // "unknown"')
+  PARSED_SESSION_ID=$(echo "$input_json" | jq -r '.session_id // "unknown"')
+  PARSED_CWD=$(echo "$input_json" | jq -r '.cwd // ""')
+  PARSED_TOOL_NAME=$(echo "$input_json" | jq -r '.tool_name // null')
+  PARSED_TOOL_USE_ID=$(echo "$input_json" | jq -r '.tool_use_id // null')
+  PARSED_AGENT_ID=$(echo "$input_json" | jq -r '.agent_id // null')
+  PARSED_AGENT_TYPE=$(echo "$input_json" | jq -r '.agent_type // null')
+  PARSED_RAW_JSON="$input_json"
 
   return 0
+}
+
+# ============================================================================
+# Helper Functions - Payload Building
+# ============================================================================
+
+build_payload() {
+  # PARSED_* variables must be populated before calling this
+
+  local hook_event="$PARSED_HOOK_EVENT_NAME"
+  local session_id="$PARSED_SESSION_ID"
+  local cwd="$PARSED_CWD"
+  local hostname=$(hostname -s)
+  local timestamp=$(date +%s)
+  local raw_json="$PARSED_RAW_JSON"
+
+  # Build base payload with always-present fields
+  local payload=$(jq -n \
+    --arg hook_event "$hook_event" \
+    --arg session_id "$session_id" \
+    --arg cwd "$cwd" \
+    --arg hostname "$hostname" \
+    --arg timestamp "$timestamp" \
+    '{
+      hook_event_name: $hook_event,
+      session_id: $session_id,
+      cwd: $cwd,
+      hostname: $hostname,
+      timestamp: ($timestamp | tonumber),
+      source_app: "claude-code"
+    }')
+
+  # Conditionally add tool-related fields (for PreToolUse/PostToolUse)
+  if [ "$PARSED_TOOL_NAME" != "null" ]; then
+    payload=$(echo "$payload" | jq \
+      --arg tool_name "$PARSED_TOOL_NAME" \
+      --arg tool_use_id "$PARSED_TOOL_USE_ID" \
+      '.tool_name = $tool_name | .tool_use_id = $tool_use_id')
+  fi
+
+  # Conditionally add agent-related fields (for SubagentStart/SubagentStop)
+  if [ "$PARSED_AGENT_ID" != "null" ]; then
+    payload=$(echo "$payload" | jq \
+      --arg agent_id "$PARSED_AGENT_ID" \
+      --arg agent_type "$PARSED_AGENT_TYPE" \
+      '.agent_id = $agent_id | .agent_type = $agent_type')
+  fi
+
+  # Always attach original raw Hook JSON for reference
+  payload=$(echo "$payload" | jq --argjson raw "$raw_json" '.data = $raw')
+
+  echo "$payload"
 }
 
 # Stub for main - will be filled in next tasks
