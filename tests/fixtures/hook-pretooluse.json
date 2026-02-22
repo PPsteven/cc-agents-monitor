@@ -1,0 +1,14 @@
+{
+  "session_id": "sess_abc123def456",
+  "transcript_path": "/home/dev/.claude/projects/myproject/sess_abc123def456.jsonl",
+  "cwd": "/home/dev/myproject",
+  "permission_mode": "default",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "npm run build",
+    "description": "Build the project",
+    "timeout": 120000
+  },
+  "tool_use_id": "toolu_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+}

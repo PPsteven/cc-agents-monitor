@@ -1,0 +1,11 @@
+{
+  "session_id": "sess_abc123def456",
+  "transcript_path": "/home/dev/.claude/projects/myproject/sess_abc123def456.jsonl",
+  "cwd": "/home/dev/myproject",
+  "permission_mode": "default",
+  "hook_event_name": "SubagentStop",
+  "agent_id": "agent_xyz789",
+  "agent_type": "Explore",
+  "agent_transcript_path": "/home/dev/.claude/projects/myproject/agent_xyz789.jsonl",
+  "last_assistant_message": "Found 42 relevant files matching the pattern"
+}
