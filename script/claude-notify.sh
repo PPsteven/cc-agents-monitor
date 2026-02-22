@@ -124,6 +124,25 @@ build_payload() {
   echo "$payload"
 }
 
+
+# ============================================================================
+# Helper Functions - Network Communication
+# ============================================================================
+
+send_to_ntfy() {
+  local channel_id="$1"
+  local payload="$2"
+
+  # Execute curl in background subprocess with timeout
+  # Error output redirected to /dev/null for silent failure
+  (
+    curl -s -m "$TIMEOUT_SECONDS" -X POST       "https://ntfy.sh/${channel_id}"       -H "Content-Type: application/json"       -d "$payload"       >/dev/null 2>&1
+  ) &
+
+  # Return immediately without waiting for background process
+  return 0
+}
+
 # Stub for main - will be filled in next tasks
 main() {
   exit 0
