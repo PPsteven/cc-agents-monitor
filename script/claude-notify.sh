@@ -143,8 +143,50 @@ send_to_ntfy() {
   return 0
 }
 
-# Stub for main - will be filled in next tasks
+# ============================================================================
+# Main Execution Flow
+# ============================================================================
+
 main() {
+  # Step 1: Read full JSON from stdin
+  local input_json
+  input_json=$(cat)
+
+  # Step 2: Validate input is not empty
+  if [ -z "$input_json" ]; then
+    log_debug "No input received from stdin"
+    exit 0
+  fi
+
+  # Step 3: Get and validate Channel ID
+  local channel_id
+  channel_id=$(get_channel_id)
+  if ! validate_channel_id "$channel_id"; then
+    log_error "Channel not configured. Run: claude-link <channel-id>"
+    exit 0
+  fi
+
+  # Step 4: Parse hook JSON to extract key fields
+  if ! parse_hook_json "$input_json"; then
+    log_error "Failed to parse Hook JSON"
+    exit 0
+  fi
+
+  log_debug "Processing ${PARSED_HOOK_EVENT_NAME} event (session: ${PARSED_SESSION_ID})"
+
+  # Step 5: Build complete payload
+  local payload
+  payload=$(build_payload)
+
+  if [ -z "$payload" ]; then
+    log_error "Failed to build payload"
+    exit 0
+  fi
+
+  # Step 6: Send to ntfy.sh (non-blocking)
+  send_to_ntfy "$channel_id" "$payload"
+
+  # Step 7: Exit immediately
   exit 0
 }
 
