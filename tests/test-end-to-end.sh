@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/opt/homebrew/bin/bash
 set -e
 
 # Create a test script wrapper that properly sets the CHANNEL_FILE

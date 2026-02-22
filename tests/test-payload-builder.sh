@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/opt/homebrew/bin/bash
 set -e
 
 source /Users/ppsteven/projects/cc-agents-monitor/script/claude-notify.sh

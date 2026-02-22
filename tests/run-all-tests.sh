@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/opt/homebrew/bin/bash
 # run-all-tests.sh - Execute all tests for claude-notify.sh
 
 TEST_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -12,7 +12,7 @@ run_test() {
   echo "Running: $(basename "$test_file")"
   echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
-  if bash "$test_file"; then
+  if /opt/homebrew/bin/bash "$test_file"; then
     ((PASSED++))
   else
     ((FAILED++))
