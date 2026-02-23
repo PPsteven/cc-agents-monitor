@@ -64,48 +64,25 @@ if ! command -v jq &> /dev/null; then
   echo "  → Please install jq: brew install jq"
   echo "  → Skipping hooks configuration."
 else
-  # Define new hooks to add
+  # Define new hooks to add (all 17 Claude Code Hook events)
   NEW_HOOKS='{
-    "PreToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/claude-notify.sh"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/claude-notify.sh"
-          }
-        ]
-      }
-    ],
-    "SubagentStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/claude-notify.sh"
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/claude-notify.sh"
-          }
-        ]
-      }
-    ]
+    "PreToolUse": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "PostToolUse": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "PostToolUseFailure": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "SubagentStart": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "SubagentStop": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "SessionStart": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "SessionEnd": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "PermissionRequest": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "Notification": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "Stop": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "TeammateIdle": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "TaskCompleted": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "ConfigChange": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "WorktreeCreate": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "WorktreeRemove": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}],
+    "PreCompact": [{"hooks": [{"type": "command", "command": "~/.claude/hooks/claude-notify.sh"}]}]
   }'
 
   mkdir -p ~/.claude
