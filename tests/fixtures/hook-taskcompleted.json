@@ -1,0 +1,7 @@
+{
+  "session_id": "sess_tuv901wxy234",
+  "transcript_path": "/home/dev/.claude/projects/myproject/sess_tuv901wxy234.jsonl",
+  "cwd": "/home/dev/myproject",
+  "permission_mode": "default",
+  "hook_event_name": "TaskCompleted"
+}
