@@ -61,12 +61,18 @@ POST to https://ntfy.sh/${CHANNEL_ID}
 Notification appears on your device
 ```
 
-## Supported Events (Phase 1)
+## Supported Events
 
-- `PreToolUse` - Tool invocation intent
-- `PostToolUse` - Tool execution results
-- `SubagentStart` - Sub-agent startup
-- `SubagentStop` - Sub-agent completion
+**Phase 1 (Core - ✅ Implemented):**
+- PreToolUse, PostToolUse, SubagentStart, SubagentStop
+
+**Phase 2 (Extended - ✅ Implemented):**
+- SessionStart, UserPromptSubmit, PostToolUseFailure
+- PermissionRequest, Notification, Stop
+- TeammateIdle, TaskCompleted, ConfigChange
+- WorktreeCreate, WorktreeRemove, PreCompact, SessionEnd
+
+**Total: 17/17 Claude Code Hook events supported**
 
 ## Files
 

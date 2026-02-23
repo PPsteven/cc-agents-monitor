@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.1.0] - 2026-02-23
+
+### Added
+- Support for all 17 Claude Code Hook events (added 13 new events)
+- New Hook events: SessionStart, UserPromptSubmit, PostToolUseFailure, PermissionRequest, Notification, Stop, TeammateIdle, TaskCompleted, ConfigChange, WorktreeCreate, WorktreeRemove, PreCompact, SessionEnd
+- Test fixtures for all 13 new Hook events (9 new test modules)
+- Complete Hook configuration guide (docs/HOOKS-CONFIGURATION.md)
+- Complete settings.json template with all 17 events (docs/settings-all-events.json)
+
+### Test Coverage
+- Extended test suite from 5 modules to 14 modules
+- 30+ test cases covering all Hook event types
+- All tests passing (100% success rate)
+
+
 All notable changes to this project will be documented in this file.
 
 ## [1.0.1] - 2026-02-23
