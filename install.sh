@@ -9,7 +9,7 @@ echo "Installing Claude Notifier..."
 echo "Creating hooks directory..."
 mkdir -p ~/.claude/hooks
 
-# 2. Copy notification script (direct overwrite)
+# 2. Copy notification script (Direct overwrite)
 echo "Installing claude-notify.sh..."
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET_SCRIPT="$HOME/.claude/hooks/claude-notify.sh"
@@ -54,22 +54,18 @@ FUNC
 add_function_to_rc ~/.bashrc
 add_function_to_rc ~/.zshrc
 
-# 4. Create Claude Code settings.json if it doesn't exist
+# 4. Configure Claude Code hooks
 echo "Configuring Claude Code hooks..."
 SETTINGS_FILE="$HOME/.claude/settings.json"
 
-# Backup existing settings.json if it exists
-if [ -f "$SETTINGS_FILE" ]; then
-  BACKUP_SETTINGS="$SETTINGS_FILE.backup.$(date +%Y%m%d_%H%M%S)"
-  echo "  → Backing up existing settings to: $BACKUP_SETTINGS"
-  cp "$SETTINGS_FILE" "$BACKUP_SETTINGS"
-  echo "  → $SETTINGS_FILE already exists (skipping modification)"
-  echo "  → To manually add hooks, see: docs/plans/2026-02-22-server-notifier-implementation.md"
-elif [ ! -f "$SETTINGS_FILE" ]; then
-  mkdir -p ~/.claude
-  cat > "$SETTINGS_FILE" << 'JSON'
-{
-  "hooks": {
+# Check if jq is available
+if ! command -v jq &> /dev/null; then
+  echo "  ⚠️  Warning: jq is not installed. Cannot merge settings intelligently."
+  echo "  → Please install jq: brew install jq"
+  echo "  → Skipping hooks configuration."
+else
+  # Define new hooks to add
+  NEW_HOOKS='{
     "PreToolUse": [
       {
         "hooks": [
@@ -110,10 +106,31 @@ elif [ ! -f "$SETTINGS_FILE" ]; then
         ]
       }
     ]
-  }
-}
-JSON
-  echo "  → Created $SETTINGS_FILE"
+  }'
+
+  mkdir -p ~/.claude
+
+  if [ -f "$SETTINGS_FILE" ]; then
+    # Backup existing settings
+    BACKUP_SETTINGS="$SETTINGS_FILE.backup.$(date +%Y%m%d_%H%M%S)"
+    echo "  → Backing up existing settings to: $BACKUP_SETTINGS"
+    cp "$SETTINGS_FILE" "$BACKUP_SETTINGS"
+
+    # Merge new hooks into existing settings
+    echo "  → Merging hooks into existing settings..."
+    TEMP_FILE=$(mktemp)
+    jq --argjson new_hooks "$NEW_HOOKS" '
+      .hooks = (.hooks // {}) | 
+      .hooks |= (. + $new_hooks)
+    ' "$SETTINGS_FILE" > "$TEMP_FILE"
+    
+    mv "$TEMP_FILE" "$SETTINGS_FILE"
+    echo "  → Updated $SETTINGS_FILE (existing config preserved)"
+  else
+    # Create new settings file with only hooks
+    echo '{}' | jq --argjson new_hooks "$NEW_HOOKS" '.hooks = $new_hooks' > "$SETTINGS_FILE"
+    echo "  → Created $SETTINGS_FILE"
+  fi
 fi
 
 echo ""
