@@ -9,11 +9,14 @@ echo "Installing Claude Notifier..."
 echo "Creating hooks directory..."
 mkdir -p ~/.claude/hooks
 
-# 2. Copy notification script
+# 2. Copy notification script (direct overwrite)
 echo "Installing claude-notify.sh..."
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cp "$SCRIPT_DIR/script/claude-notify.sh" ~/.claude/hooks/claude-notify.sh
-chmod +x ~/.claude/hooks/claude-notify.sh
+TARGET_SCRIPT="$HOME/.claude/hooks/claude-notify.sh"
+
+cp "$SCRIPT_DIR/script/claude-notify.sh" "$TARGET_SCRIPT"
+chmod +x "$TARGET_SCRIPT"
+echo "  → Installed claude-notify.sh"
 
 # 3. Add claude-link function to shell rc files
 echo "Adding claude-link helper function..."
@@ -55,7 +58,14 @@ add_function_to_rc ~/.zshrc
 echo "Configuring Claude Code hooks..."
 SETTINGS_FILE="$HOME/.claude/settings.json"
 
-if [ ! -f "$SETTINGS_FILE" ]; then
+# Backup existing settings.json if it exists
+if [ -f "$SETTINGS_FILE" ]; then
+  BACKUP_SETTINGS="$SETTINGS_FILE.backup.$(date +%Y%m%d_%H%M%S)"
+  echo "  → Backing up existing settings to: $BACKUP_SETTINGS"
+  cp "$SETTINGS_FILE" "$BACKUP_SETTINGS"
+  echo "  → $SETTINGS_FILE already exists (skipping modification)"
+  echo "  → To manually add hooks, see: docs/plans/2026-02-22-server-notifier-implementation.md"
+elif [ ! -f "$SETTINGS_FILE" ]; then
   mkdir -p ~/.claude
   cat > "$SETTINGS_FILE" << 'JSON'
 {
@@ -104,8 +114,6 @@ if [ ! -f "$SETTINGS_FILE" ]; then
 }
 JSON
   echo "  → Created $SETTINGS_FILE"
-else
-  echo "  → $SETTINGS_FILE already exists (skipping)"
 fi
 
 echo ""

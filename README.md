@@ -9,6 +9,7 @@ Real-time notifications for Claude Code running on remote servers. Capture Hook 
 - ✅ **Easy setup**: Single shell script + one-line configuration
 - ✅ **Dynamic channels**: Instantly switch notification destinations
 - ✅ **Graceful failure**: Network errors never break Claude Code
+- ✅ **Auto-backup**: Automatic backup before overwriting files (safe upgrades)
 - ✅ **Phase 1 ready**: Supports core events (PreToolUse, PostToolUse, SubagentStart, SubagentStop)
 
 ## Quick Start
@@ -20,6 +21,8 @@ Real-time notifications for Claude Code running on remote servers. Capture Hook 
 source ~/.zshrc
 claude-link my-unique-channel-id
 ```
+
+> **Note**: The install script automatically backs up `settings.json` before modification. See [Installation Guide](INSTALLATION.md) for details.
 
 ### 2. Subscribe
 

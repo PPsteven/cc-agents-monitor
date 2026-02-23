@@ -26,6 +26,19 @@ source ~/.zshrc
 claude-link my-unique-channel-id
 ```
 
+**Note:** The install script automatically backs up `settings.json` before modification:
+- `~/.claude/settings.json` → `settings.json.backup.YYYYMMDD_HHMMSS`
+- `claude-notify.sh` is directly overwritten (no backup needed as it's managed by the repository)
+
+To restore settings.json from a backup:
+```bash
+# List available backups
+ls -lt ~/.claude/settings.json.backup.*
+
+# Restore a specific backup
+cp ~/.claude/settings.json.backup.20260223_133000 ~/.claude/settings.json
+```
+
 ### Option 2: Manual Installation
 
 ```bash
@@ -77,6 +90,15 @@ cat ~/.claude/current_channel
 
 # Reconfigure if needed
 claude-link new-channel-id
+```
+
+**Problem: Need to restore settings.json**
+```bash
+# Find the backup you want to restore
+ls -lt ~/.claude/settings.json.backup.*
+
+# Restore it (replace the timestamp with your backup)
+cp ~/.claude/settings.json.backup.20260223_133000 ~/.claude/settings.json
 ```
 
 **Problem: "Permission denied"**
