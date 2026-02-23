@@ -19,18 +19,33 @@ Real-time notifications for Claude Code running on remote servers. Capture Hook 
 ```bash
 ./install.sh
 source ~/.zshrc
-claude-link my-unique-channel-id
 ```
 
-> **Note**: The install script automatically backs up `settings.json` before modification. See [Installation Guide](INSTALLATION.md) for details.
+> **Note**: 
+> - The install script **automatically generates** a unique channel ID for you
+> - It backs up `settings.json` before modification
+> - See [Installation Guide](INSTALLATION.md) for details
 
 ### 2. Subscribe
 
-Visit: `https://ntfy.sh/my-unique-channel-id`
+After installation, the script displays your channel URL:
+```
+📱 Notification Channel Configuration:
+  Channel ID: claude-username-abc12345
+  Subscribe at: https://ntfy.sh/claude-username-abc12345
+```
+
+Visit the URL to subscribe to your notifications.
 
 ### 3. Use Claude Code
 
 Start running Claude Code on your remote server. Events will appear in real-time on your ntfy.sh channel.
+
+### 4. (Optional) Change Channel
+
+```bash
+claude-link my-custom-channel-id
+```
 
 ## Architecture
 

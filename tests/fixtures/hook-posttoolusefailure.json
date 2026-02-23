@@ -1,0 +1,12 @@
+{
+  "session_id": "sess_pqr901stu234",
+  "transcript_path": "/home/dev/.claude/projects/myproject/sess_pqr901stu234.jsonl",
+  "cwd": "/home/dev/myproject",
+  "permission_mode": "default",
+  "hook_event_name": "PostToolUseFailure",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "rm -rf /important/data"
+  },
+  "tool_use_id": "toolu_02BCD456..."
+}

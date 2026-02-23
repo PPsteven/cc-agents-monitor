@@ -10,7 +10,7 @@
 
 ## Installation
 
-### Option 1: Automated Installation
+### Option 1: Automated Installation (Recommended)
 
 ```bash
 # Clone repository
@@ -21,14 +21,33 @@ cd claude-notifier
 chmod +x install.sh
 ./install.sh
 
-# Configure channel
+# Reload shell configuration
 source ~/.zshrc
-claude-link my-unique-channel-id
+```
+
+**What happens during installation:**
+
+1. ✅ Creates `~/.claude/hooks/` directory
+2. ✅ Installs `claude-notify.sh` hook script
+3. ✅ Adds `claude-link` function to your shell rc files
+4. ✅ Configures Claude Code hooks in `settings.json`
+5. ✅ **Automatically generates a unique channel ID** (format: `claude-username-xxxxxxxx`)
+6. ✅ Saves channel ID to `~/.claude/current_channel`
+
+**Installation output example:**
+```
+📱 Notification Channel Configuration:
+─────────────────────────────────────────────────────
+  Channel ID: claude-ppsteven-k8n2f9a1
+  Subscribe at: https://ntfy.sh/claude-ppsteven-k8n2f9a1
+
+💡 To change channel later, run: claude-link <new-channel-id>
 ```
 
 **Note:** The install script automatically backs up `settings.json` before modification:
 - `~/.claude/settings.json` → `settings.json.backup.YYYYMMDD_HHMMSS`
 - `claude-notify.sh` is directly overwritten (no backup needed as it's managed by the repository)
+- If channel already exists, it will be preserved
 
 To restore settings.json from a backup:
 ```bash

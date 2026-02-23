@@ -133,11 +133,40 @@ else
   fi
 fi
 
+# 5. Auto-generate channel ID if not configured
+echo "Configuring notification channel..."
+
+CHANNEL_FILE="$HOME/.claude/current_channel"
+
+if [ -f "$CHANNEL_FILE" ]; then
+  EXISTING_CHANNEL=$(cat "$CHANNEL_FILE")
+  echo "  → Channel already configured: $EXISTING_CHANNEL"
+else
+  # Generate a unique channel ID: claude-{username}-{random}
+  USERNAME=$(whoami)
+  RANDOM_SUFFIX=$(LC_ALL=C tr -dc 'a-z0-9' < /dev/urandom | head -c 8)
+  AUTO_CHANNEL="claude-${USERNAME}-${RANDOM_SUFFIX}"
+  
+  mkdir -p ~/.claude
+  echo "$AUTO_CHANNEL" > "$CHANNEL_FILE"
+  
+  echo "  → Auto-generated channel: $AUTO_CHANNEL"
+  echo "  → Channel configured at: $CHANNEL_FILE"
+fi
+
 echo ""
 echo "✓ Installation complete!"
 echo ""
+echo "📱 Notification Channel Configuration:"
+echo "─────────────────────────────────────────────────────"
+CURRENT_CHANNEL=$(cat "$CHANNEL_FILE")
+echo "  Channel ID: $CURRENT_CHANNEL"
+echo "  Subscribe at: https://ntfy.sh/$CURRENT_CHANNEL"
+echo ""
+echo "💡 To change channel later, run: claude-link <new-channel-id>"
+echo ""
 echo "Next steps:"
 echo "1. Open a new terminal or run: source ~/.zshrc"
-echo "2. Configure your channel: claude-link <your-channel-id>"
-echo "3. Start using Claude Code - events will be sent to ntfy.sh!"
+echo "2. Subscribe to your channel at the URL above"
+echo "3. Start using Claude Code - events will be sent automatically!"
 echo ""

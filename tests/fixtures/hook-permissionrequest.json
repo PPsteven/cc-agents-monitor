@@ -1,0 +1,12 @@
+{
+  "session_id": "sess_vwx567yza890",
+  "transcript_path": "/home/dev/.claude/projects/myproject/sess_vwx567yza890.jsonl",
+  "cwd": "/home/dev/myproject",
+  "permission_mode": "default",
+  "hook_event_name": "PermissionRequest",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "/home/dev/config.json",
+    "content": "{\"key\": \"value\"}"
+  }
+}
