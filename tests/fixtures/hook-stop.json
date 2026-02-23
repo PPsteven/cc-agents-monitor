@@ -1,0 +1,9 @@
+{
+  "session_id": "sess_hij789klm012",
+  "transcript_path": "/home/dev/.claude/projects/myproject/sess_hij789klm012.jsonl",
+  "cwd": "/home/dev/myproject",
+  "permission_mode": "default",
+  "hook_event_name": "Stop",
+  "stop_hook_active": true,
+  "last_assistant_message": "I've completed the refactoring task."
+}

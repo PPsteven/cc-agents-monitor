@@ -1,0 +1,10 @@
+{
+  "session_id": "sess_bcd123efg456",
+  "transcript_path": "/home/dev/.claude/projects/myproject/sess_bcd123efg456.jsonl",
+  "cwd": "/home/dev/myproject",
+  "permission_mode": "default",
+  "hook_event_name": "Notification",
+  "title": "Action Required",
+  "message": "Please approve the following changes",
+  "notification_type": "permission_prompt"
+}
