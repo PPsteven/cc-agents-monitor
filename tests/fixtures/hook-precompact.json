@@ -1,0 +1,8 @@
+{
+  "session_id": "sess_rst345uvw678",
+  "transcript_path": "/home/dev/.claude/projects/myproject/sess_rst345uvw678.jsonl",
+  "cwd": "/home/dev/myproject",
+  "permission_mode": "default",
+  "hook_event_name": "PreCompact",
+  "source": "auto"
+}

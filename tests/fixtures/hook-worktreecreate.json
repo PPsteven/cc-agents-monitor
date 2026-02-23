@@ -1,0 +1,8 @@
+{
+  "session_id": "sess_fgh123ijk456",
+  "transcript_path": "/home/dev/.claude/projects/myproject/sess_fgh123ijk456.jsonl",
+  "cwd": "/home/dev/myproject",
+  "permission_mode": "default",
+  "hook_event_name": "WorktreeCreate",
+  "name": "feature-branch-worktree"
+}

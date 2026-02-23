@@ -1,0 +1,7 @@
+{
+  "session_id": "sess_lmn789opq012",
+  "transcript_path": "/home/dev/.claude/projects/myproject/sess_lmn789opq012.jsonl",
+  "cwd": "/home/dev/myproject",
+  "permission_mode": "default",
+  "hook_event_name": "WorktreeRemove"
+}

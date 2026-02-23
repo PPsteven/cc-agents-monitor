@@ -1,0 +1,8 @@
+{
+  "session_id": "sess_xyz901abc234",
+  "transcript_path": "/home/dev/.claude/projects/myproject/sess_xyz901abc234.jsonl",
+  "cwd": "/home/dev/myproject",
+  "permission_mode": "default",
+  "hook_event_name": "SessionEnd",
+  "reason": "user_exit"
+}
